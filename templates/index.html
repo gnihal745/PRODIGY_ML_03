@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Cat vs Dog Classifier</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+background:white;
+width:600px;
+padding:40px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+color:#2563eb;
+margin-bottom:15px;
+}
+
+.subtitle{
+color:#555;
+margin-bottom:25px;
+}
+
+input[type=file]{
+width:100%;
+padding:12px;
+border:2px dashed #2563eb;
+border-radius:12px;
+cursor:pointer;
+}
+
+.preview{
+margin-top:20px;
+}
+
+.preview img{
+width:280px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+button{
+margin-top:20px;
+background:#2563eb;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.result{
+margin-top:25px;
+padding:15px;
+background:#eff6ff;
+border-radius:12px;
+font-size:24px;
+font-weight:bold;
+color:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🐱 Cat vs 🐶 Dog Classifier</h1>
+
+<p class="subtitle">
+Upload an image and predict whether it is a Cat or Dog
+</p>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<input
+type="file"
+name="image"
+id="imageInput"
+accept="image/*"
+required>
+
+<div class="preview">
+
+<img
+id="preview"
+src=""
+style="display:none;">
+
+</div>
+
+<button type="submit">
+Predict Image
+</button>
+
+</form>
+
+{% if image %}
+
+<div class="preview">
+
+<h3 style="margin-top:20px;">
+Uploaded Image
+</h3>
+
+<img src="{{ url_for('static', filename=image) }}">
+
+</div>
+
+{% endif %}
+
+{% if prediction %}
+
+<div class="result">
+
+Prediction: {{ prediction }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script>
+
+const imageInput =
+document.getElementById("imageInput");
+
+const preview =
+document.getElementById("preview");
+
+imageInput.addEventListener("change", function(){
+
+const file = this.files[0];
+
+if(file){
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+
+preview.src = e.target.result;
+preview.style.display = "block";
+
+}
+
+reader.readAsDataURL(file);
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
